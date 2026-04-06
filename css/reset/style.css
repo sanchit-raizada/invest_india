@@ -1,0 +1,18 @@
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --hbg: #464A4D;
+    --hbg2: #3a3e41;
+    --hbg3: #2e3133;
+    --accent: #E8A020;
+    --txt: #fff;
+    --txtsub: #b0b7bc;
+}

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+
+    <link rel="stylesheet" href="./css/style.css">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <div class="logo-box"><i class="fa-solid fa-landmark"></i></div>
+                <div class="logo-text">Invest India<small>National Investment Promotion Agency</small></div>
+            </a>
+
+            <div class="desk-nav">
+                <button class="nav-btn" onclick="goHome()"><i class="fa-solid fa-house lead"></i> Home</button>
+
+                <button class="nav-btn" onclick="toggleMega('investindia')">
+                    <i class="fa-solid fa-building-columns lead"></i> Invest India <i
+                        class="fa-solid fa-chevron-down arr"></i>
+                </button>
+
+                <button class="nav-btn" onclick="location.href='#'">
+                    <i class="fa-solid fa-briefcase lead"></i> Careers
+                </button>
+
+                <button class="nav-btn" onclick="toggleMega('opportunities')">
+                    <i class="fa-solid fa-chart-line lead"></i> Opportunities <i
+                        class="fa-solid fa-chevron-down arr"></i>
+                </button>
+
+                <button class="nav-btn" onclick="location.href='#'">
+                    <i class="fa-solid fa-pen-to-square lead"></i> Blogs
+                </button>
+
+                <button class="nav-btn" onclick="location.href='#'">
+                    <i class="fa-solid fa-handshake lead"></i> EFTA Desk
+                </button>
+
+                <a href="#" class="nav-cta"><i class="fa-solid fa-phone"></i> Contact Us</a>
+            </div>
+
+            <button class="mob-toggle" id="mobBtn" onclick="toggleMob()">
+                <i class="fa-solid fa-bars" id="mobIcon"></i> Menu
+            </button>
+        </nav>
+    </header>
+
+    <!-- MEGA PANEL — Invest India -->
+    <div class="mega-panel" id="mp-investindia">
+        <div class="mega-sidebar">
+            <div class="mega-tab active" onclick="switchTab('investindia','about')"><i
+                    class="fa-solid fa-circle-info"></i> About Us</div>
+            <div class="mega-tab" onclick="switchTab('investindia','brochure')"><i class="fa-solid fa-book-open"></i>
+                Brochure</div>
+            <div class="mega-tab" onclick="switchTab('investindia','opportunity')"><i class="fa-solid fa-lightbulb"></i>
+                India Opportunity</div>
+            <div class="mega-tab" onclick="switchTab('investindia','odop')"><i class="fa-solid fa-map-pin"></i> One
+                District One Product</div>
+            <div class="mega-tab" onclick="switchTab('investindia','tenders')"><i class="fa-solid fa-file-contract"></i>
+                Tenders</div>
+        </div>
+        <div class="mega-content active" id="mc-investindia-about">
+            <div class="mega-content-title">About Invest India</div>
+            <div class="mega-grid">
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-building"></i></div>
+                    <div class="mega-link-text">Who We Are<small>Our mission & vision</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="mega-link-text">Our Team<small>Leadership & experts</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="mega-link-text">Achievements<small>Key milestones</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="mega-link-text">Our Services<small>What we offer</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-globe"></i></div>
+                    <div class="mega-link-text">Global Reach<small>International presence</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-newspaper"></i></div>
+                    <div class="mega-link-text">Media & Press<small>News & updates</small></div>
+                </a>
+            </div>
+        </div>
+        <div class="mega-content" id="mc-investindia-brochure">
+            <div class="mega-content-title">Brochure Repository</div>
+            <div class="mega-grid">
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="mega-link-text">Invest India Brochure<small>Latest edition</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-folder-open"></i></div>
+                    <div class="mega-link-text">Sector Reports<small>Industry insights</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-chart-bar"></i></div>
+                    <div class="mega-link-text">State Profiles<small>Investment guides</small></div>
+                </a>
+            </div>
+        </div>
+        <div class="mega-content" id="mc-investindia-opportunity">
+            <div class="mega-content-title">India Opportunity</div>
+            <div class="mega-grid">
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="mega-link-text">GDP Growth<small>Economic outlook</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-people-group"></i></div>
+                    <div class="mega-link-text">Demographics<small>Young workforce</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div class="mega-link-text">FDI Inflows<small>Investment data</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div class="mega-link-text">Exports<small>Trade statistics</small></div>
+                </a>
+            </div>
+        </div>
+        <div class="mega-content" id="mc-investindia-odop">
+            <div class="mega-content-title">One District One Product</div>
+            <div class="mega-grid">
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-map"></i></div>
+                    <div class="mega-link-text">Explore Districts<small>Browse by state</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-star"></i></div>
+                    <div class="mega-link-text">Featured Products<small>Top opportunities</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <div class="mega-link-text">Agri Products<small>Farm & allied</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-hammer"></i></div>
+                    <div class="mega-link-text">Handicrafts<small>Traditional crafts</small></div>
+                </a>
+            </div>
+        </div>
+        <div class="mega-content" id="mc-investindia-tenders">
+            <div class="mega-content-title">Tenders & RFPs</div>
+            <div class="mega-grid">
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-file-contract"></i></div>
+                    <div class="mega-link-text">Open Tenders<small>Active RFPs</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <div class="mega-link-text">Closed Tenders<small>Archive</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-bell"></i></div>
+                    <div class="mega-link-text">Notifications<small>Get alerts</small></div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEGA PANEL — Opportunities -->
+    <div class="mega-panel" id="mp-opportunities">
+        <div class="mega-sidebar">
+            <div class="mega-tab active" onclick="switchTab('opportunities','sectors')"><i
+                    class="fa-solid fa-industry"></i> All Sectors</div>
+            <div class="mega-tab" onclick="switchTab('opportunities','states')"><i class="fa-solid fa-map"></i> All
+                States</div>
+            <div class="mega-tab" onclick="switchTab('opportunities','fdi')"><i
+                    class="fa-solid fa-indian-rupee-sign"></i> FDI Policy</div>
+        </div>
+        <div class="mega-content active" id="mc-opportunities-sectors">
+            <div class="mega-content-title">Investible Sectors</div>
+            <div class="mega-grid">
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-industry"></i></div>
+                    <div class="mega-link-text">Capital Goods<small>Machinery & equipment</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-car-battery"></i></div>
+                    <div class="mega-link-text">Electric Mobility<small>EVs & charging</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="mega-link-text">Electronics<small>Components & devices</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                    <div class="mega-link-text">Food Processing<small>Agri value chain</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-pills"></i></div>
+                    <div class="mega-link-text">Pharmaceuticals<small>Generics & vaccines</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-solar-panel"></i></div>
+                    <div class="mega-link-text">Renewable Energy<small>Solar, wind & more</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-shirt"></i></div>
+                    <div class="mega-link-text">Textiles & Apparel<small>Fabric & garments</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-plane"></i></div>
+                    <div class="mega-link-text">Civil Aviation<small>Airports & airlines</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-train"></i></div>
+                    <div class="mega-link-text">Railways<small>Rail infrastructure</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="mega-link-text">Defence<small>Manufacturing & tech</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div class="mega-link-text">Healthcare<small>Hospitals & devices</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="mega-link-text">IT & BPM<small>Tech & services</small></div>
+                </a>
+            </div>
+        </div>
+        <div class="mega-content" id="mc-opportunities-states">
+            <div class="mega-content-title">States in India</div>
+            <div class="mega-grid">
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="mega-link-text">Uttar Pradesh<small>North India hub</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="mega-link-text">Maharashtra<small>Financial capital</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="mega-link-text">Gujarat<small>Industrial powerhouse</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="mega-link-text">Karnataka<small>Tech & innovation</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="mega-link-text">Tamil Nadu<small>Auto & manufacturing</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="mega-link-text">Telangana<small>Pharma & IT</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="mega-link-text">Rajasthan<small>Tourism & energy</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="mega-link-text">Andhra Pradesh<small>Emerging economy</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-map"></i></div>
+                    <div class="mega-link-text">View All 36 States<small>Complete list</small></div>
+                </a>
+            </div>
+        </div>
+        <div class="mega-content" id="mc-opportunities-fdi">
+            <div class="mega-content-title">FDI Policy</div>
+            <div class="mega-grid">
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="mega-link-text">FDI Policy 2024<small>Consolidated document</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-route"></i></div>
+                    <div class="mega-link-text">Automatic Route<small>100% FDI sectors</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-check-to-slot"></i></div>
+                    <div class="mega-link-text">Approval Route<small>Govt approval needed</small></div>
+                </a>
+                <a href="#" class="mega-link">
+                    <div class="mega-link-icon"><i class="fa-solid fa-ban"></i></div>
+                    <div class="mega-link-text">Prohibited Sectors<small>Restricted list</small></div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE MENU BOX -->
+    <div class="mob-menu" id="mobMenu">
+        <a href="#" class="mob-direct"><i class="fa-solid fa-house"></i> Home</a>
+
+        <div>
+            <div class="mob-acc-head" onclick="toggleAcc(this)">
+                <span><i class="fa-solid fa-building-columns lead"></i> Invest India</span>
+                <i class="fa-solid fa-chevron-down arr"></i>
+            </div>
+            <div class="mob-acc-body">
+                <a href="#"><i class="fa-solid fa-circle-info"></i> About Us</a>
+                <a href="#"><i class="fa-solid fa-book-open"></i> Brochure Repository</a>
+                <a href="#"><i class="fa-solid fa-lightbulb"></i> India Opportunity</a>
+                <a href="#"><i class="fa-solid fa-map-pin"></i> One District One Product</a>
+                <a href="#"><i class="fa-solid fa-file-contract"></i> Tenders</a>
+            </div>
+        </div>
+
+        <a href="#" class="mob-direct"><i class="fa-solid fa-briefcase"></i> Careers</a>
+
+        <div>
+            <div class="mob-acc-head" onclick="toggleAcc(this)">
+                <span><i class="fa-solid fa-industry lead"></i> Sectors</span>
+                <i class="fa-solid fa-chevron-down arr"></i>
+            </div>
+            <div class="mob-acc-body">
+                <a href="#"><i class="fa-solid fa-industry"></i> Capital Goods</a>
+                <a href="#"><i class="fa-solid fa-car-battery"></i> Electric Mobility</a>
+                <a href="#"><i class="fa-solid fa-microchip"></i> Electronics</a>
+                <a href="#"><i class="fa-solid fa-pills"></i> Pharmaceuticals</a>
+                <a href="#"><i class="fa-solid fa-solar-panel"></i> Renewable Energy</a>
+                <a href="#"><i class="fa-solid fa-shirt"></i> Textiles & Apparel</a>
+                <a href="#"><i class="fa-solid fa-heart-pulse"></i> Healthcare</a>
+                <a href="#"><i class="fa-solid fa-laptop-code"></i> IT & BPM</a>
+            </div>
+        </div>
+
+        <div>
+            <div class="mob-acc-head" onclick="toggleAcc(this)">
+                <span><i class="fa-solid fa-map lead"></i> States</span>
+                <i class="fa-solid fa-chevron-down arr"></i>
+            </div>
+            <div class="mob-acc-body">
+                <a href="#"><i class="fa-solid fa-location-dot"></i> Uttar Pradesh</a>
+                <a href="#"><i class="fa-solid fa-location-dot"></i> Maharashtra</a>
+                <a href="#"><i class="fa-solid fa-location-dot"></i> Gujarat</a>
+                <a href="#"><i class="fa-solid fa-location-dot"></i> Karnataka</a>
+                <a href="#"><i class="fa-solid fa-location-dot"></i> Tamil Nadu</a>
+                <a href="#"><i class="fa-solid fa-map"></i> View All States</a>
+            </div>
+        </div>
+
+        <a href="#" class="mob-direct"><i class="fa-solid fa-pen-to-square"></i> Blogs</a>
+        <a href="#" class="mob-direct"><i class="fa-solid fa-handshake"></i> EFTA Desk</a>
+        <a href="#" class="mob-direct" style="color:var(--accent);font-weight:500;"><i class="fa-solid fa-phone"></i>
+            Contact Us</a>
+    </div>
+
+    <div class="page-body">
+        <p>↑ Upar "Invest India" ya "Opportunities" button click karo mega menu dekhne ke liye</p>
+    </div>
+
+
+
+
+
+
+
+    <footer>
+
+        <div class="footer-cta">
+            <p><i class="fa-solid fa-rocket"></i> Ready to invest in India? Our expert team is here to guide you every
+                step of the way.</p>
+            <a href="#"><i class="fa-solid fa-arrow-right"></i> Contact Us Now</a>
+        </div>
+
+        <div class="footer-main">
+
+            <div>
+                <div class="brand-name">
+                    <div class="brand-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <div class="brand-title">Invest India<small>National Investment Promotion Agency</small></div>
+                </div>
+                <p class="brand-desc">India's official national agency for investment promotion and facilitation —
+                    helping global investors discover, navigate, and succeed in India's fastest-growing economy.</p>
+                <div class="contact-list">
+                    <a href="#">
+                        <div class="ci"><i class="fa-solid fa-phone"></i></div> +91-11-23048155
+                    </a>
+                    <a href="#">
+                        <div class="ci"><i class="fa-solid fa-envelope"></i></div> contact@investindia.org.in
+                    </a>
+                    <a href="#">
+                        <div class="ci"><i class="fa-solid fa-location-dot"></i></div> Vigyan Bhavan Annexe, New Delhi
+                    </a>
+                </div>
+                <div class="social-row">
+                    <a href="#" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
+                    <li><a href="#"><i class="fa-solid fa-lightbulb"></i> India Opportunity</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chart-line"></i> All Sectors</a></li>
+                    <li><a href="#"><i class="fa-solid fa-map"></i> All States</a></li>
+                    <li><a href="#"><i class="fa-solid fa-briefcase"></i> Careers</a></li>
+                    <li><a href="#"><i class="fa-solid fa-pen-to-square"></i> Blogs</a></li>
+                    <li><a href="#"><i class="fa-solid fa-handshake"></i> EFTA Desk</a></li>
+                    <li><a href="#"><i class="fa-solid fa-phone"></i> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-file-pdf"></i> FDI Policy (Consolidated)</a></li>
+                    <li><a href="#"><i class="fa-solid fa-file-pdf"></i> Economic Survey 2025-26</a></li>
+                    <li><a href="#"><i class="fa-solid fa-file-pdf"></i> Foreign Trade Policy 2023</a></li>
+                    <li><a href="#"><i class="fa-solid fa-file-pdf"></i> Doing Business in India</a></li>
+                    <li><a href="#"><i class="fa-solid fa-file-pdf"></i> Legal &amp; Regulatory Guide</a></li>
+                    <li><a href="#"><i class="fa-solid fa-file-pdf"></i> Invest India Brochure</a></li>
+                    <li><a href="#"><i class="fa-solid fa-map-pin"></i> One District One Product</a></li>
+                </ul>
+            </div>
+
+            <div class="newsletter-col">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to receive the latest investment news, sector updates, and policy changes directly in your
+                    inbox.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </div>
+                <div class="badge-row">
+                    <a href="#" class="badge-item"><i class="fa-solid fa-file-invoice"></i> Budget FY 2026-27
+                        Highlights</a>
+                    <a href="#" class="badge-item"><i class="fa-solid fa-star"></i> Success Stories</a>
+                    <a href="#" class="badge-item"><i class="fa-solid fa-calendar-days"></i> Upcoming Events</a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom">
+            <p>© 2026 Invest India. All Rights Reserved &nbsp;|&nbsp; Last Updated: 30/03/2026</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">CSR Policy</a>
+                <a href="#">CSR Project</a>
+                <a href="#">Annual Return</a>
+                <a href="#">Fraud Alert</a>
+                <a href="#">Feedback</a>
+            </div>
+        </div>
+
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
