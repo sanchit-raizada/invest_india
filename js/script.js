@@ -48,10 +48,71 @@ function toggleAcc(el) {
 
 //Header finished =============================================================================================================================================================================
 
+const header = document.querySelector('header')
+
+
+window.addEventListener('scroll', () => {
+    const scroll = document.documentElement.scrollTop;
+
+    if (scroll > 50) {
+        header.classList.add('header__sticky');
+        document.body.classList.add('sticky-active');
+    } else {
+        header.classList.remove('header__sticky');
+        document.body.classList.remove('sticky-active');
+    }
+});
+
+// ============== Footer Heading Code =============================================
+const heading = document.querySelector('.heading__footer');
+
+window.addEventListener('scroll', () => {
+    const totalHeight = document.documentElement.scrollHeight;
+    const scrollTop = document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+
+    if (scrollTop + windowHeight >= totalHeight - 5) {
+        heading.classList.add('show');
+    } else {
+        heading.classList.remove('show');
+    }
+});
 
 
 
 
-// footer code
-// ==============
+
+
+
+
+// ===================================== Parallex Effect =====================================================//
+
+const layers = document.querySelectorAll("[data-speed]");
+
+window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+    const isMobile = window.innerWidth < 768;
+
+    layers.forEach(layer => {
+        let speed = parseFloat(layer.dataset.speed);
+
+        // mobile par effect thoda kam
+        if (isMobile) speed *= 0.6;
+
+        if (layer.classList.contains("text")) {
+            layer.style.transform =
+                `translate3d(-50%, calc(-50% + ${scrollY * speed}px), 0)`;
+        } else {
+            layer.style.transform =
+                `translate3d(0, ${scrollY * speed}px, 0)`;
+        }
+    });
+});
+
+
+
+
+
+
+
 

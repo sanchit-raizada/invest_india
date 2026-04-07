@@ -1,15 +1,18 @@
-
-
 body {
     font-family: 'Segoe UI', sans-serif;
     background: #eee;
 }
 
+
+
+
+
 /* NAV */
-header {
+.header {
     background: var(--hbg);
     position: relative;
     z-index: 9999;
+    width: 100%;
 }
 
 .navbar {
@@ -28,9 +31,7 @@ header {
 }
 
 .logo-box {
-    width: 42px;
-    height: 42px;
-    background: var(--accent);
+    /* background: var(--accent); */
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -47,6 +48,13 @@ header {
     font-size: 16px;
     font-weight: 500;
     line-height: 1.2;
+}
+
+
+.logo-text span {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: var(--txt--paragraph)
 }
 
 .logo-text small {
@@ -75,7 +83,7 @@ header {
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 14px;
+    font-size: var(--txt--paragraph);
     cursor: pointer;
     transition: color 0.2s;
     white-space: nowrap;
@@ -109,7 +117,7 @@ header {
     color: #fff;
     padding: 9px 20px;
     border-radius: 7px;
-    font-size: 14px;
+    font-size: var(--txt--paragraph);
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -374,6 +382,29 @@ header {
     color: #fff;
 }
 
+
+.header__sticky {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    animation: slideTop 0.5s backwards;
+}
+
+body.sticky-active {
+    padding-top: 80px;
+}
+
+
+@keyframes slideTop {
+    from {
+        transform: translateY(-20px);
+    }
+
+    to {
+        transform: translate(0);
+    }
+}
+
 @media(max-width:900px) {
     .desk-nav {
         display: none;
@@ -384,17 +415,9 @@ header {
     }
 }
 
-/* Content below header */
-.page-body {
-    padding: 40px 32px;
-    background: #f0f0f0;
-    min-height: 300px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+@media (max-width:1174px) {
 
-.page-body p {
-    color: #888;
-    font-size: 15px;
+    .logo-text {
+        display: none;
+    }
 }

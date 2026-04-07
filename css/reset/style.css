@@ -15,4 +15,10 @@
     --accent: #E8A020;
     --txt: #fff;
     --txtsub: #b0b7bc;
+
+
+    /* heading font-size */
+    --txt-heading: clamp(40px, 10vw, 200px);
+    /* paragraph font-size */
+    --txt--paragraph: clamp(10px, 1vw, 14px)
 }

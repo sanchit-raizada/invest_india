@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0f;
+      overflow-x: hidden;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .parallax-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── SKY ── */
+    .layer-sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+          #8fb8d8 0%, #b8d4e8 15%, #d4e8f4 28%,
+          #e8f2f8 38%, #c8dff0 50%, #8ab0cc 70%, #4a6a88 100%);
+      will-change: transform;
+    }
+
+    /* ── HAZE ── */
+    .layer-haze {
+      position: absolute;
+      bottom: 30%;
+      left: 0;
+      right: 0;
+      height: 35%;
+      background: linear-gradient(180deg,
+          transparent 0%,
+          rgba(180, 210, 230, 0.15) 30%,
+          rgba(150, 190, 220, 0.25) 60%,
+          rgba(120, 170, 210, 0.1) 100%);
+      will-change: transform;
+    }
+
+    /* ── MOUNTAIN LAYERS ── */
+    .layer-far {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      will-change: transform;
+    }
+
+    .layer-mid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      will-change: transform;
+    }
+
+    .layer-near {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 45%;
+      will-change: transform;
+    }
+
+    .layer-img {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      object-fit: cover;
+      object-position: bottom center;
+    }
+
+    /* ══════════════════════════════════════════
+     ENTRY ANIMATION SYSTEM
+
+     Idea: har layer pehle translateY(100%) pe hai
+     (yaani poori tarah neeche chhupa hua)
+     phir CSS animation se woh slide up aata hai.
+
+     Delay:
+     - layer1 (far/back)  → 0.2s  (pehle aaye, peeche hai)
+     - layer2 (mid)       → 0.5s  (thodi der baad)
+     - layer3 (near/front)→ 0.8s  (sabse baad, aage hai)
+
+     Yahi delay depth ka illusion deta hai!
+  ══════════════════════════════════════════ */
+
+    .layer-far {
+      /* Shuru mein poora neeche */
+      transform: translateY(100%);
+      /* animation: naam  duration  easing  delay  fill-mode */
+      animation: slideUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    .layer-mid {
+      transform: translateY(100%);
+      animation: slideUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+    }
+
+    .layer-near {
+      transform: translateY(100%);
+      animation: slideUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+    }
+
+    /*
+   * cubic-bezier(0.22, 1, 0.36, 1) = "ease out expo"
+   * matlab: fast shuru, phir dheere settle hota hai
+   * natural aur cinematic lagta hai
+   */
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+
+      /*
+     * Note: scroll parallax baad mein JS se
+     * translate3d override karega — isliye
+     * hum JS mein entry animation complete
+     * hone ke baad hi scroll enable karte hain
+     */
+    }
+
+    /* Haze bhi fade in ho */
+    .layer-haze {
+      opacity: 0;
+      animation: fadeIn 1.5s ease 1.2s forwards;
+    }
+
+    /* ── TEXT ── */
+    .banner-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 10;
+      will-change: transform;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .banner-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: clamp(10px, 1.5vw, 14px);
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: rgba(200, 230, 255, 0.7);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 1.2s forwards;
+    }
+
+    .banner-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(36px, 7vw, 90px);
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 60px rgba(150, 200, 255, 0.4), 0 2px 4px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 1.4s forwards;
+    }
+
+    .banner-title span {
+      display: block;
+      color: rgba(180, 220, 255, 0.9);
+      font-size: 0.45em;
+      letter-spacing: 0.3em;
+      font-weight: 400;
+      margin-top: 12px;
+    }
+
+    .banner-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 230, 255, 0.8), transparent);
+      margin: 24px auto;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 1.6s forwards;
+    }
+
+    .banner-sub {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: clamp(12px, 1.8vw, 16px);
+      color: rgba(180, 210, 240, 0.75);
+      letter-spacing: 0.15em;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 1.8s forwards;
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s ease 2.4s forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(200, 230, 255, 0.5);
+    }
+
+    .scroll-mouse {
+      width: 22px;
+      height: 36px;
+      border: 1.5px solid rgba(200, 230, 255, 0.4);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-wheel {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 6px;
+      background: rgba(200, 230, 255, 0.7);
+      border-radius: 2px;
+      animation: scrollWheel 2s ease infinite;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(5, 10, 20, 0.5) 100%);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes scrollWheel {
+      0% {
+        opacity: 1;
+        top: 6px;
+      }
+
+      100% {
+        opacity: 0;
+        top: 20px;
+      }
+    }
+
+    /* Content below */
+    .content-below {
+      background: #060d18;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .content-below h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(20px, 3vw, 36px);
+      color: rgba(200, 230, 255, 0.9);
+      margin-bottom: 20px;
+      letter-spacing: 0.1em;
+    }
+
+    .content-below p {
+      font-family: 'Lato', sans-serif;
+      font-size: clamp(14px, 1.5vw, 16px);
+      color: rgba(150, 190, 220, 0.6);
+      max-width: 500px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="parallax-section" id="banner">
+
+    <div class="layer-sky" id="sky"></div>
+    <div class="layer-haze" id="haze"></div>
+
+    <!-- Far: 0.2s delay — pehle aaye -->
+    <div class="layer-far" id="layer1">
+      <img src="./image.psd.png" class="layer-img" style="mix-blend-mode: multiply; opacity: 0.95;" />
+    </div>
+
+    <!-- Mid: 0.5s delay -->
+    <div class="layer-mid" id="layer2">
+      <img src="/image.psd(1).png" class="layer-img" />
+    </div>
+
+    <!-- Near: 0.8s delay — sabse baad aaye -->
+    <div class="layer-near" id="layer3">
+      <img src="/image.psd(2).png" class="layer-img" />
+    </div>
+
+    <div class="banner-content" id="textLayer">
+      <div class="banner-eyebrow">Explore the Wilderness</div>
+      <div class="banner-title">
+        BEYOND THE PEAKS
+        <span>Where Earth Meets Sky</span>
+      </div>
+      <div class="banner-divider"></div>
+      <div class="banner-sub">Scroll to journey deeper</div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+
+  </section>
+
+  <div class="content-below">
+    <h2>The Mountains Await</h2>
+    <p>Ek naya safar shuru hota hai jab aap pehle kadam rakhte hain...</p>
+  </div>
+
+
+  <script>
+    /*
+     * ═══════════════════════════════════════════
+     * PROBLEM: CSS animation aur JS parallax
+     * dono transform use karte hain.
+     *
+     * Agar JS turant scroll transform lagaye toh
+     * CSS entry animation cancel ho jaayegi!
+     *
+     * SOLUTION: Pehle entry animation complete
+     * hone do (sabse lamba = 0.8s delay + 1.4s = 2.2s)
+     * Uske baad hi JS scroll wala transform enable karo.
+     * ═══════════════════════════════════════════
+     */
+
+    // const ENTRY_DURATION = 2300; // ms — sabse last layer ka total time
+
+    // const layers = [
+    //   { el: document.getElementById('sky'), speed: 0.08 },
+    //   { el: document.getElementById('haze'), speed: 0.18 },
+    //   { el: document.getElementById('layer1'), speed: 0.22 },
+    //   { el: document.getElementById('layer2'), speed: 0.42 },
+    //   { el: document.getElementById('layer3'), speed: 0.68 },
+    //   { el: document.getElementById('textLayer'), speed: -0.08 },
+    // ];
+
+    // let ticking = false;
+    // let scrollY = 0;
+    // let scrollEnabled = false; // pehle false — entry animation chalti rahe
+
+    // function updateParallax() {
+    //   if (!scrollEnabled) return; // entry chal rahi hai, scroll ignore karo
+
+    //   layers.forEach(({ el, speed }) => {
+    //     const yOffset = scrollY * speed;
+    //     el.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+    //   });
+    //   ticking = false;
+    // }
+
+    // window.addEventListener('scroll', () => {
+    //   scrollY = window.scrollY;
+    //   if (!ticking) {
+    //     requestAnimationFrame(updateParallax);
+    //     ticking = true;
+    //   }
+    // }, { passive: true });
+
+    // // Entry animation khatam hone ke baad scroll enable karo
+    // setTimeout(() => {
+    //   scrollEnabled = true;
+    //   // Agar user ne entry ke dauran scroll kiya ho
+    //   // toh abhi bhi sahi position pe aa jaao
+    //   scrollY = window.scrollY;
+    //   updateParallax();
+    // }, ENTRY_DURATION);
+  </script>
+
+</body>
+
+</html>

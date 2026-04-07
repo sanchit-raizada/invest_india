@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallax Clean</title>
+
+  <!-- PREMIUM FONT -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0f;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* SECTION */
+    .parallax {
+      position: relative;
+      height: 100dvh;
+      /* ✅ mobile fix */
+      overflow: hidden;
+    }
+
+    /* LAYERS */
+    .layer {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* ✅ fix */
+      display: block;
+    }
+
+    /* SKY */
+    .sky {
+      inset: 0;
+      background: linear-gradient(#8fb8d8, #4a6a88);
+    }
+
+    /* TEXT */
+    .text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 10;
+      color: white;
+      width: 100%;
+      max-width: 900px;
+      padding: 0 16px;
+    }
+
+    .text h1 {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(40px, 8vw, 110px);
+      line-height: 1.1;
+      letter-spacing: 6px;
+      white-space: normal;
+      /* ✅ fix */
+      text-transform: uppercase;
+      text-shadow:
+        0 0 40px rgba(150, 200, 255, 0.3),
+        0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .text p {
+      font-size: clamp(12px, 2vw, 18px);
+      opacity: 0.75;
+      margin-top: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* MOBILE FIX */
+    @media (max-width: 768px) {
+
+      .text h1 {
+        letter-spacing: 2px;
+        line-height: 1.2;
+      }
+
+      .text p {
+        letter-spacing: 1px;
+        font-size: 12px;
+      }
+
+      .text {
+        top: 55%;
+      }
+    }
+
+    /* BELOW CONTENT */
+    .content {
+      height: 100vh;
+      background: #060d18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="parallax">
+
+    <!-- SKY -->
+    <div class="layer sky" data-speed="0.1"></div>
+
+    <!-- FAR -->
+    <div class="layer" data-speed="0.2">
+      <img src="./image.psd(1).png" alt="">
+    </div>
+
+    <!-- MID -->
+    <div class="layer" data-speed="0.4">
+      <img src="./image.psd(2).png" alt="">
+    </div>
+
+    <!-- NEAR -->
+    <div class="layer" data-speed="0.7">
+      <img src="./image.psd.png" alt="">
+    </div>
+
+    <!-- TEXT -->
+    <div class="text" data-speed="-0.1">
+      <h1>INVEST INDIA</h1>
+      <p>National Investment Promotion Agency</p>
+    </div>
+
+  </section>
+
+  <div class="content">
+    <h2>Scroll Done ✅</h2>
+  </div>
+
+  <script>
+    const layers = document.querySelectorAll("[data-speed]");
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      const isMobile = window.innerWidth < 768;
+
+      layers.forEach(layer => {
+        let speed = parseFloat(layer.dataset.speed);
+
+        // mobile par effect thoda kam
+        if (isMobile) speed *= 0.6;
+
+        if (layer.classList.contains("text")) {
+          layer.style.transform =
+            `translate3d(-50%, calc(-50% + ${scrollY * speed}px), 0)`;
+        } else {
+          layer.style.transform =
+            `translate3d(0, ${scrollY * speed}px, 0)`;
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
